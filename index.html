@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exodus Wallet Official |Self-Custody Crypto Wallet | Secure Crypto Management</title>
+  <meta name="keywords" content="self-custody wallet, crypto wallet, Exodus Wallet, secure crypto wallet, multichain wallet, buy crypto, swap crypto, stake crypto, hardware wallet integration, non-custodial">
+  <meta name="description" content="Exodus is a self-custody crypto wallet trusted since 2015. Securely manage 1,000,000+ assets across 50+ networks, swap, stake, and connect hardware wallets. Your keys, your crypto.">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="bingbot" content="index, follow">
+  <meta name="baiduspider" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C5CE7'/%3E%3Cpath d='M10 10h12v4H14v4h8v4h-8v4h-4z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    /* ---------- CSS Variables ---------- */
+    :root {
+      --primary: #6C5CE7;
+      --primary-dark: #5A4BD1;
+      --primary-light: #A29BFE;
+      --secondary: #00CEC9;
+      --secondary-soft: #E8F8F7;
+      --accent: #FDCB6E;
+      --bg: #F8F9FE;
+      --surface: #FFFFFF;
+      --text-primary: #1A1D2B;
+      --text-secondary: #4A4E69;
+      --text-muted: #8E92A8;
+      --border: #E8EAF2;
+      --shadow-sm: 0 2px 8px rgba(108, 92, 231, 0.06);
+      --shadow-md: 0 8px 24px rgba(108, 92, 231, 0.10);
+      --shadow-lg: 0 16px 48px rgba(108, 92, 231, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --font: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, Helvetica, Arial, sans-serif;
+      --max-width: 1280px;
+      --nav-height: 72px;
+      --announce-height: 40px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Announcement Bar ---------- */
+    .announce-bar {
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      height: var(--announce-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .announce-bar a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ---------- Sticky Nav ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-height);
+      transition: box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow: var(--shadow-sm); }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex: 1;
+    }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--secondary-soft);
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      height: 40px;
+      gap: 6px;
+    }
+    .nav-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      width: 130px;
+      font-family: var(--font);
+    }
+    .nav-search svg { color: var(--text-muted); flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(108,92,231,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(108,92,231,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-lg { padding: 14px 28px; font-size: 16px; border-radius: var(--radius-md); }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-primary);
+      padding: 8px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 72px 0 80px;
+      background: linear-gradient(180deg, #F0EEFF 0%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,206,201,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat .num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .hero-stat .label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Hero visual card */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .wallet-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .wallet-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .wallet-card-header .title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .wallet-card-header .badge {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+    .asset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .asset-row:last-child { border-bottom: none; }
+    .asset-info { display: flex; align-items: center; gap: 12px; }
+    .asset-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
+    .asset-icon.btc { background: #F7931A; }
+    .asset-icon.eth { background: #627EEA; }
+    .asset-icon.sol { background: linear-gradient(135deg, #9945FF, #14F195); }
+    .asset-name { font-weight: 600; font-size: 14px; }
+    .asset-ticker { font-size: 12px; color: var(--text-muted); }
+    .asset-value { text-align: right; font-weight: 700; font-size: 14px; }
+    .asset-change { font-size: 12px; font-weight: 600; }
+    .asset-change.up { color: #00B894; }
+    .asset-change.down { color: #E17055; }
+
+    .wallet-card-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wallet-card-footer .total-label { font-size: 12px; color: var(--text-muted); }
+    .wallet-card-footer .total-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+
+    /* ---------- Section Shared ---------- */
+    section { padding: 80px 0; }
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* ---------- Content Cards (Core Content) ---------- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .content-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .content-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .content-card .card-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .content-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .content-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag.purple { background: #F0EEFF; color: var(--primary); }
+
+    /* ---------- Services (6 features) ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-item {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+    .service-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .service-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ---------- Advantages + Progress ---------- */
+    .advantages-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .adv-list { display: flex; flex-direction: column; gap: 20px; }
+    .adv-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .adv-check {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .adv-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .adv-item p { font-size: 14px; color: var(--text-secondary); }
+
+    .progress-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-item { margin-bottom: 24px; }
+    .progress-item:last-child { margin-bottom: 0; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .progress-label .pct { color: var(--primary); }
+    .progress-bar {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0;
+      transition: width 1.2s ease-out;
+    }
+
+    /* ---------- Steps ---------- */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      counter-reset: step;
+    }
+    .step-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      counter-increment: step;
+      transition: transform 0.3s;
+    }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-card::before {
+      content: counter(step, decimal-leading-zero);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-light);
+      opacity: 0.35;
+      line-height: 1;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ---------- Detail cards (6-8 small) ---------- */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .detail-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .detail-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .detail-emoji { font-size: 22px; flex-shrink: 0; }
+    .detail-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .detail-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ---------- Deep content + TOC ---------- */
+    .deep-wrap {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+      align-items: start;
+    }
+    .deep-article {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .deep-article h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .deep-article h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+    }
+    .deep-article p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .deep-article .highlight-box {
+      background: var(--secondary-soft);
+      border-left: 4px solid var(--secondary);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + 20px);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-sidebar h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .toc-sidebar ul { display: flex; flex-direction: column; gap: 8px; }
+    .toc-sidebar a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s, color 0.2s;
+      display: block;
+    }
+    .toc-sidebar a:hover {
+      background: var(--secondary-soft);
+      color: var(--primary);
+    }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s;
+    }
+    .testimonial-card:hover { transform: translateY(-3px); }
+    .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; margin-bottom: 12px; }
+    .testimonial-card blockquote {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-style: normal;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; color: #fff;
+    }
+    .author-name { font-weight: 700; font-size: 13px; }
+    .author-role { font-size: 12px; color: var(--text-muted); }
+
+    /* ---------- News ---------- */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .news-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s;
+    }
+    .news-card:hover { transform: translateY(-3px); }
+    .news-date { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 8px; }
+    .news-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.5; }
+    .news-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ---------- Timeline ---------- */
+    .timeline-wrap { position: relative; padding-left: 32px; }
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+      padding-left: 8px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .timeline-year {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .timeline-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .timeline-item p { font-size: 13px; color: var(--text-secondary); }
+
+    /* ---------- Bento ---------- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 160px;
+      gap: 16px;
+    }
+    .bento-item {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: transform 0.25s, box-shadow 0.25s;
+      overflow: hidden;
+      position: relative;
+    }
+    .bento-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .bento-item.span-2 { grid-column: span 2; }
+    .bento-item.tall { grid-row: span 2; }
+    .bento-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .bento-item p { font-size: 12px; color: var(--text-secondary); }
+    .bento-emoji { font-size: 28px; margin-bottom: 12px; }
+    .bento-item.bg-purple {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+    }
+    .bento-item.bg-purple p { color: rgba(255,255,255,0.8); }
+    .bento-item.bg-teal {
+      background: linear-gradient(135deg, var(--secondary), #00A8A3);
+      color: #fff;
+      border: none;
+    }
+    .bento-item.bg-teal p { color: rgba(255,255,255,0.8); }
+
+    /* ---------- Comments ---------- */
+    .comments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .comment-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 14px;
+    }
+    .comment-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+      flex-shrink: 0;
+    }
+    .comment-body .name { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+    .comment-body .text { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .comment-body .time { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 800px; margin: 0 auto; }
+    .faq-item {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item summary {
+      padding: 18px 24px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      transition: background 0.2s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--primary);
+      transition: transform 0.3s;
+    }
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+    .faq-item summary:hover { background: var(--bg); }
+    .faq-answer {
+      padding: 0 24px 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ---------- Sidebar layout (aside) ---------- */
+    .sidebar-section {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 40px;
+      align-items: start;
+    }
+    .aside-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .aside-card:last-child { margin-bottom: 0; }
+    .aside-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+    .rank-list { display: flex; flex-direction: column; gap: 12px; }
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .rank-num {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 11px; color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .rank-item:nth-child(1) .rank-num { background: var(--primary); color: #fff; }
+    .rank-item:nth-child(2) .rank-num { background: var(--primary-light); color: #fff; }
+    .rank-item:nth-child(3) .rank-num { background: var(--secondary); color: #fff; }
+    .rank-title { flex: 1; font-weight: 500; }
+    .rank-meta { font-size: 11px; color: var(--text-muted); }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-cloud a {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 0.2s, color 0.2s;
+    }
+    .tag-cloud a:hover {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .status-list { display: flex; flex-direction: column; gap: 14px; }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .status-item .label { color: var(--text-secondary); }
+    .status-item .value { font-weight: 700; font-size: 13px; }
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #00B894;
+      margin-right: 6px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--text-primary);
+      color: rgba(255,255,255,0.7);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { color: #fff; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.55);
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--secondary); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-disclaimer {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 800px;
+    }
+
+    /* ---------- Floating Action Button ---------- */
+    .fab {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(108,92,231,0.4);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .fab:hover {
+      transform: translateY(-3px) scale(1.05);
+      background: var(--primary-dark);
+    }
+    .fab.active {
+      background: var(--secondary);
+      transform: rotate(180deg);
+    }
+
+    /* ---------- Scroll Reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Filter chips ---------- */
+    .chips-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .chip {
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font);
+    }
+    .chip:hover { border-color: var(--primary-light); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { order: -1; }
+      .wallet-card { max-width: 480px; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .advantages-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .details-grid { grid-template-columns: repeat(3, 1fr); }
+      .deep-wrap { grid-template-columns: 1fr; }
+      .toc-sidebar { position: static; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .sidebar-section { grid-template-columns: 1fr; }
+      .nav-links a:not(.keep) { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .announce-bar { font-size: 12px; padding: 0 16px; }
+      .nav-inner { gap: 16px; padding: 0 16px; }
+      .nav-links { display: none; }
+      .nav-search { display: none; }
+      .mobile-menu-btn { display: block; }
+      .hero { padding: 48px 0 56px; }
+      .hero-stats { gap: 24px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; }
+      .card-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .details-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .bento-item.span-2 { grid-column: span 1; }
+      .bento-item.tall { grid-row: span 1; }
+      .comments-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      section { padding: 56px 0; }
+      .deep-article { padding: 24px; }
+      .chips-row { gap: 8px; }
+      .chip { padding: 6px 14px; font-size: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .details-grid { grid-template-columns: 1fr; }
+      .hero-stat .num { font-size: 22px; }
+      .container { padding: 0 16px; }
+    }
+
+    /* Accessibility focus */
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); border: 0;
+    }
+  </style>
+  <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?3aadc8dc19d81bbdafba9a5e5d3aa108";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announce-bar" role="banner">
+    <span>New: Exodus Pay is here — send, spend, and earn rewards in one self-custody app.</span>
+    <a href="#pay" aria-label="Learn more about Exodus Pay">Learn more →</a>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="Exodus Wallet Home">
+        <span class="logo-icon" aria-hidden="true">E</span>
+        <span>Exodus</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#wallet" class="active" aria-label="Wallet overview">Wallet</a>
+        <a href="#features" aria-label="Features">Features</a>
+        <a href="#security" aria-label="Security">Security</a>
+        <a href="#learn" aria-label="Learn about crypto">Learn</a>
+        <a href="#news" aria-label="News and updates">News</a>
+        <a href="#support" aria-label="Support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-search" role="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" placeholder="Search assets..." aria-label="Search crypto assets">
+        </div>
+        <a href="#download" class="btn btn-primary" aria-label="Download Exodus Wallet">Download</a>
+        <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" id="mobileMenuBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="wallet" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+            <h1 id="hero-title">Your <span>Self-Custody Crypto Wallet</span> for True Ownership</h1>
+            <p class="hero-sub">Exodus is the trusted non-custodial wallet since 2015. Manage 1,000,000+ assets across 50+ networks, swap instantly, stake for rewards, and connect your Trezor or Ledger — all without giving up your keys.</p>
+            <div class="hero-ctas">
+              <a href="#download" class="btn btn-primary btn-lg" aria-label="Download Exodus Wallet for desktop and mobile">Download Exodus Wallet</a>
+              <a href="#learn" class="btn btn-outline btn-lg" aria-label="Learn how self-custody works">How Self-Custody Works</a>
+            </div>
+            <div class="hero-stats" aria-label="Key trust metrics">
+              <div class="hero-stat">
+                <div class="num">11+</div>
+                <div class="label">Years in crypto</div>
+              </div>
+              <div class="hero-stat">
+                <div class="num">1.5M</div>
+                <div class="label">Monthly active users</div>
+              </div>
+              <div class="hero-stat">
+                <div class="num">NYSE: EXOD</div>
+                <div class="label">Publicly listed</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="wallet-card" aria-label="Exodus wallet portfolio preview">
+              <div class="wallet-card-header">
+                <span class="title">Portfolio</span>
+                <span class="badge">Self-Custody</span>
+              </div>
+              <div class="asset-row">
+                <div class="asset-info">
+                  <div class="asset-icon btc" aria-hidden="true">₿</div>
+                  <div>
+                    <div class="asset-name">Bitcoin</div>
+                    <div class="asset-ticker">BTC</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="asset-value">$42,180.50</div>
+                  <div class="asset-change up">+2.4%</div>
+                </div>
+              </div>
+              <div class="asset-row">
+                <div class="asset-info">
+                  <div class="asset-icon eth" aria-hidden="true">Ξ</div>
+                  <div>
+                    <div class="asset-name">Ethereum</div>
+                    <div class="asset-ticker">ETH</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="asset-value">$8,920.00</div>
+                  <div class="asset-change up">+1.8%</div>
+                </div>
+              </div>
+              <div class="asset-row">
+                <div class="asset-info">
+                  <div class="asset-icon sol" aria-hidden="true">◎</div>
+                  <div>
+                    <div class="asset-name">Solana</div>
+                    <div class="asset-ticker">SOL</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="asset-value">$3,410.25</div>
+                  <div class="asset-change down">−0.6%</div>
+                </div>
+              </div>
+              <div class="wallet-card-footer">
+                <div>
+                  <div class="total-label">Total Balance</div>
+                  <div class="total-value">$54,510.75</div>
+                </div>
+                <span class="tag purple">Your Keys</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Content Cards -->
+    <section aria-labelledby="content-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="content-title">Everything Your Crypto Wallet Should Be</h2>
+          <p>Built for self-custody from day one. No compromises on control, security, or usability.</p>
+        </div>
+        <div class="chips-row reveal" role="group" aria-label="Content filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="manage">Manage</button>
+          <button class="chip" data-filter="trade">Trade</button>
+          <button class="chip" data-filter="earn">Earn</button>
+        </div>
+        <div class="card-grid">
+          <article class="content-card reveal" data-category="manage">
+            <div class="card-icon" aria-hidden="true">🔐</div>
+            <h3>True Self-Custody</h3>
+            <p>Your private keys never leave your device. Exodus is non-custodial by design, so you—not a third party—control your assets at all times.</p>
+            <div class="tag-row"><span class="tag">Non-custodial</span><span class="tag purple">Keys on device</span></div>
+          </article>
+          <article class="content-card reveal" data-category="manage">
+            <div class="card-icon" aria-hidden="true">🌐</div>
+            <h3>50+ Networks Supported</h3>
+            <p>From Bitcoin and Ethereum to Solana, Polygon, and beyond. Access 1,000,000+ assets including tokens and custom networks.</p>
+            <div class="tag-row"><span class="tag">Multichain</span><span class="tag purple">1M+ assets</span></div>
+          </article>
+          <article class="content-card reveal" data-category="trade">
+            <div class="card-icon" aria-hidden="true">🔄</div>
+            <h3>Built-In Swaps</h3>
+            <p>Swap between thousands of asset pairs directly inside your wallet. Rates start as low as 0.5% with no Exodus fees on transactions.</p>
+            <div class="tag-row"><span class="tag">Instant swap</span><span class="tag purple">0.5% rates</span></div>
+          </article>
+          <article class="content-card reveal" data-category="earn">
+            <div class="card-icon" aria-hidden="true">📈</div>
+            <h3>Stake and Earn</h3>
+            <p>Put your crypto to work. Stake supported assets in a few taps and earn passive rewards without moving funds off your wallet.</p>
+            <div class="tag-row"><span class="tag">Passive income</span><span class="tag purple">Staking</span></div>
+          </article>
+          <article class="content-card reveal" data-category="manage">
+            <div class="card-icon" aria-hidden="true">🔗</div>
+            <h3>Hardware Wallet Integration</h3>
+            <p>Connect Trezor or Ledger for an extra layer of security. Manage cold storage alongside your hot wallet in one interface.</p>
+            <div class="tag-row"><span class="tag">Trezor</span><span class="tag purple">Ledger</span></div>
+          </article>
+          <article class="content-card reveal" data-category="trade">
+            <div class="card-icon" aria-hidden="true">💳</div>
+            <h3>Buy and Sell Crypto</h3>
+            <p>Purchase crypto with credit card, debit card, bank account, Apple Pay, or Google Pay. Assets arrive directly in your wallet.</p>
+            <div class="tag-row"><span class="tag">Fiat on-ramp</span><span class="tag purple">Apple Pay</span></div>
+          </article>
+          <article class="content-card reveal" data-category="manage">
+            <div class="card-icon" aria-hidden="true">🛡️</div>
+            <h3>Passkey Protection</h3>
+            <p>Secure your wallet with device-based passkeys. No passwords to remember, no passwords to leak—just biometric or PIN protection.</p>
+            <div class="tag-row"><span class="tag">Biometric</span><span class="tag purple">No passwords</span></div>
+          </article>
+          <article class="content-card reveal" data-category="earn">
+            <div class="card-icon" aria-hidden="true">💸</div>
+            <h3>Exodus Pay & Card</h3>
+            <p>Send payments instantly, spend with the free Exodus Card, and earn rewards—all from the same self-custody app.</p>
+            <div class="tag-row"><span class="tag">Payments</span><span class="tag purple">Cashback</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services (6) -->
+    <section id="features" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="services-title">Core Services Inside Exodus</h2>
+          <p>Six pillars of self-custody finance—no switching apps, no compromising control.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">🔑</div>
+            <h3>Self-Custody Storage</h3>
+            <p>Private keys are encrypted and stored locally on your device. You hold the only copy of your 12-word secret recovery phrase.</p>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">⚡</div>
+            <h3>Instant Swaps</h3>
+            <p>Swap across chains without leaving your wallet. Access deep liquidity with rates starting at 0.5% and transparent fees.</p>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">🏦</div>
+            <h3>Fiat On-Ramp</h3>
+            <p>Buy crypto with your preferred payment method. Credit card, bank transfer, Apple Pay, and Google Pay are all supported.</p>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">📊</div>
+            <h3>Portfolio Tracking</h3>
+            <p>Monitor real-time prices, track performance, and view your entire multichain portfolio in one clean dashboard.</p>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">💎</div>
+            <h3>Staking Rewards</h3>
+            <p>Earn yield on supported proof-of-stake assets directly from your wallet. No minimum lock-ups beyond network rules.</p>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" aria-hidden="true">🛟</div>
+            <h3>24/7 Human Support</h3>
+            <p>Real people, around the clock. Get help with transactions, recovery, hardware wallets, or anything else—any time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages + Progress -->
+    <section id="security" aria-labelledby="adv-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="adv-title">Why Self-Custody Matters</h2>
+          <p>Exodus gives you the security of a hardware wallet with the convenience of software—without the trade-offs.</p>
+        </div>
+        <div class="advantages-wrap">
+          <div class="adv-list reveal">
+            <div class="adv-item">
+              <span class="adv-check" aria-hidden="true">✓</span>
+              <div><h4>No Counterparty Risk</h4><p>Unlike exchanges, Exodus never holds your funds. There is no central account to freeze, hack, or go bankrupt.</p></div>
+            </div>
+            <div class="adv-item">
+              <span class="adv-check" aria-hidden="true">✓</span>
+              <div><h4>Open Verification</h4><p>Download only from exodus.com and verify your installer. Your secret key never touches our servers.</p></div>
+            </div>
+            <div class="adv-item">
+              <span class="adv-check" aria-hidden="true">✓</span>
+              <div><h4>Passkey + Biometrics</h4><p>Protect your wallet with Face ID, fingerprint, or device passcode. Passkey support eliminates password phishing.</p></div>
+            </div>
+            <div class="adv-item">
+              <span class="adv-check" aria-hidden="true">✓</span>
+              <div><h4>Hardware-Ready</h4><p>Connect Trezor or Ledger in minutes. Keep high-value assets in cold storage while managing everything from Exodus.</p></div>
+            </div>
+            <div class="adv-item">
+              <span class="adv-check" aria-hidden="true">✓</span>
+              <div><h4>Transparent Fees</h4><p>Exodus charges no wallet fees. You only pay network transaction fees, 100% of which go to miners and validators.</p></div>
+            </div>
+          </div>
+          <div class="progress-panel reveal">
+            <div class="progress-item">
+              <div class="progress-label"><span>Self-custody key storage</span><span class="pct">100%</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Networks supported</span><span class="pct">50+</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="88"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Assets available</span><span class="pct">1M+</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="95"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Uptime (support availability)</span><span class="pct">24/7</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Years serving self-custody users</span><span class="pct">11+</span></div>
+              <div class="progress-bar"><div class="progress-fill" data-width="92"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="steps-title">Get Started in Four Steps</h2>
+          <p>From download to your first swap—under five minutes.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <h3>Download Exodus</h3>
+            <p>Get the app for macOS, Windows, Linux, iOS, or Android. Always download from exodus.com.</p>
+          </div>
+          <div class="step-card reveal">
+            <h3>Create & Back Up</h3>
+            <p>Generate a new wallet and write down your 12-word secret recovery phrase. Store it offline.</p>
+          </div>
+          <div class="step-card reveal">
+            <h3>Add Assets</h3>
+            <p>Buy crypto with fiat or receive from another wallet. Your assets appear in your portfolio instantly.</p>
+          </div>
+          <div class="step-card reveal">
+            <h3>Swap or Stake</h3>
+            <p>Swap between thousands of pairs or stake supported assets to start earning rewards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail Cards (6-8 small) -->
+    <section aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="details-title">Details That Make the Difference</h2>
+          <p>Small touches that add up to a smoother self-custody experience.</p>
+        </div>
+        <div class="details-grid">
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">🎨</span><div><h4>Clean Interface</h4><p>Designed for clarity, not clutter. See balances, charts, and actions at a glance.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">📱</span><div><h4>Cross-Device Sync</h4><p>QR-code sync between desktop and mobile. Your portfolio follows you.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">🧾</span><div><h4>Transaction History</h4><p>Exportable CSV reports for tax season. Every transaction timestamped and categorized.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">🌙</span><div><h4>Dark Mode</h4><p>Easy on the eyes for late-night portfolio checks. Auto-syncs with system preference.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">🔔</span><div><h4>Price Alerts</h4><p>Set custom alerts for any asset. Know when your targets hit without staring at charts.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">📖</span><div><h4>Built-In Learn</h4><p>Contextual guides and glossary terms right where you need them. No tab-switching.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">🔄</span><div><h4>Custom Tokens</h4><p>Add any ERC-20, SPL, or supported network token manually if it’s not in the default list.</p></div></div>
+          <div class="detail-card reveal"><span class="detail-emoji" aria-hidden="true">🌍</span><div><h4>Global Access</h4><p>Available in 100+ countries. No KYC to create a wallet—just download and go.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Content + TOC -->
+    <section id="learn" aria-labelledby="deep-title">
+      <div class="container">
+        <div class="deep-wrap">
+          <article class="deep-article reveal">
+            <h2 id="deep-title">Self-Custody Explained: Why Your Keys Matter More Than Ever</h2>
+            <p>When you store crypto on an exchange, you’re trusting a third party to hold your assets. History has shown—repeatedly—that this trust can be misplaced. From Mt. Gox to FTX, centralized failures have wiped out billions in user funds.</p>
+            <p>Exodus was built on a different principle: <strong>your money should be yours</strong>. As a self-custody wallet, Exodus generates and stores your private keys locally on your device. We never see them, never hold them, and never have the ability to move your funds.</p>
+
+            <div class="highlight-box">“Not your keys, not your crypto” isn’t a slogan—it’s the fundamental security model that separates self-custody from every exchange account.</div>
+
+            <h3>How Exodus Protects Your Keys</h3>
+            <p>Your 12-word secret recovery phrase is the master key to your wallet. Exodus encrypts this locally and requires your device password, passcode, or biometric authentication to unlock it. Optional passkey support adds another layer, tying access to your device’s secure enclave.</p>
+            <p>For users holding significant value, Exodus integrates natively with Trezor and Ledger hardware wallets. Your keys stay offline on the hardware device while you manage balances and initiate transactions from the Exodus interface—combining cold-storage security with hot-wallet convenience.</p>
+
+            <h3>Multichain Without Compromise</h3>
+            <p>Exodus supports over 50 networks and more than 1,000,000 assets, including Bitcoin, Ethereum, Solana, Polygon, and thousands of tokens. Unlike single-chain wallets, you don’t need separate apps for each ecosystem. Your entire portfolio lives in one secure, self-custodial view.</p>
+
+            <h3>What About Fees?</h3>
+            <p>Exodus does not charge wallet fees. When you send crypto, you pay the network transaction fee—100% of which goes to miners or validators. Swap fees start at 0.5% and are clearly disclosed before you confirm any trade. There are no hidden spreads or surprise deductions.</p>
+
+            <h3>Getting Started Safely</h3>
+            <p>Download Exodus only from the official website, exodus.com. After installation, create a new wallet and immediately write down your secret recovery phrase on paper. Never store it digitally, never photograph it, and never share it with anyone—including anyone claiming to be from Exodus support. No legitimate support agent will ever ask for your secret phrase.</p>
+          </article>
+
+          <aside class="toc-sidebar reveal" aria-label="Article table of contents">
+            <h4>On This Page</h4>
+            <ul>
+              <li><a href="#deep-title">Why Self-Custody</a></li>
+              <li><a href="#learn">Key Protection</a></li>
+              <li><a href="#features">Multichain Support</a></li>
+              <li><a href="#security">Fee Transparency</a></li>
+              <li><a href="#download">Safe Download</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="testimonials-title">Trusted by Self-Custody Users</h2>
+          <p>Real feedback from people who took control of their crypto.</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“The interface is more than wonderful in terms of arrangement and ease of use. I can profit through staking some currencies and get additional income without moving funds out.”</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">EZ</div>
+              <div><div class="author-name">Emran Z.</div><div class="author-role">Alternative Medicine · Verified user</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Exodus is an excellent software to store cryptos safely. It has a beautiful user interface that is easy to use. We can store multiple currencies and exchange between them.”</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">MK</div>
+              <div><div class="author-name">MD Abu K.</div><div class="author-role">Education Management · Verified user</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+            <blockquote>“The consistency of its simplicity, no matter which cryptocurrency you manage, is truly impressive. The built-in exchange has been a real convenience.”</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">JD</div>
+              <div><div class="author-name">Josue David R.</div><div class="author-role">Civil Engineering · Verified user</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“At the end of the day, it’s a good experience because I can say they are my cryptos—something that isn’t the case if we have them on an exchange.”</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">RB</div>
+              <div><div class="author-name">Roberto B.</div><div class="author-role">Photography · Verified user</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="news-title">Exodus in the News</h2>
+          <p>Product launches, partnerships, and company updates.</p>
+        </div>
+        <div class="news-grid">
+          <div class="news-card reveal">
+            <div class="news-date">June 2026</div>
+            <h3>Exodus Launches Exodus Markets for Tokenized Assets with Ondo Finance</h3>
+            <p>Expanding access to tokenized real-world assets directly within the self-custody wallet.</p>
+          </div>
+          <div class="news-card reveal">
+            <div class="news-date">June 2026</div>
+            <h3>Exodus Named UFC’s First Official Payments Partner</h3>
+            <p>Bringing self-custody payments to a global audience through a landmark partnership.</p>
+          </div>
+          <div class="news-card reveal">
+            <div class="news-date">May 2026</div>
+            <h3>Exodus Brings XO Swap to 90 Million Bitget Wallet Customers</h3>
+            <p>Enterprise swap infrastructure now powers one of the largest wallet ecosystems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="timeline-title">A Decade of Self-Custody Innovation</h2>
+        </div>
+        <div class="timeline-wrap reveal">
+          <div class="timeline-item"><div class="timeline-year">2015</div><h4>Exodus Founded</h4><p>Launched as a desktop wallet with a radical idea: crypto should be beautiful and easy to use.</p></div>
+          <div class="timeline-item"><div class="timeline-year">2019</div><h4>Mobile App Launch</h4><p>Brought self-custody to iOS and Android with seamless desktop-mobile sync.</p></div>
+          <div class="timeline-item"><div class="timeline-year">2021</div><h4>1 Million+ Users</h4><p>Crossed a major milestone as mainstream adoption accelerated.</p></div>
+          <div class="timeline-item"><div class="timeline-year">2024</div><h4>NYSE Listing (EXOD)</h4><p>Became a publicly traded company while maintaining self-custody principles.</p></div>
+          <div class="timeline-item"><div class="timeline-year">2026</div><h4>Exodus Pay & Card</h4><p>Extended self-custody from storage to everyday spending and payments.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento -->
+    <section aria-labelledby="bento-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="bento-title">Trending in Self-Custody</h2>
+        </div>
+        <div class="bento-grid reveal">
+          <div class="bento-item span-2 bg-purple">
+            <div class="bento-emoji" aria-hidden="true">🔑</div>
+            <h3>Passkeys Are the Future of Wallet Security</h3>
+            <p>Why device-bound credentials beat passwords for self-custody.</p>
+          </div>
+          <div class="bento-item bg-teal">
+            <div class="bento-emoji" aria-hidden="true">⚡</div>
+            <h3>Swap Fees from 0.5%</h3>
+            <p>Transparent rates.</p>
+          </div>
+          <div class="bento-item">
+            <div class="bento-emoji" aria-hidden="true">🌐</div>
+            <h3>50+ Networks</h3>
+            <p>One wallet.</p>
+          </div>
+          <div class="bento-item">
+            <div class="bento-emoji" aria-hidden="true">🛡️</div>
+            <h3>Trezor + Ledger</h3>
+            <p>Hardware ready.</p>
+          </div>
+          <div class="bento-item span-2">
+            <div class="bento-emoji" aria-hidden="true">💳</div>
+            <h3>Exodus Pay</h3>
+            <p>Send, spend, earn—without giving up custody.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comments -->
+    <section aria-labelledby="comments-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="comments-title">From the Community</h2>
+        </div>
+        <div class="comments-grid">
+          <div class="comment-card reveal"><div class="comment-avatar" aria-hidden="true">C1</div><div class="comment-body"><div class="name">CryptoLearner</div><div class="text">The 12-word backup process was much clearer than I expected. Took me two minutes and I felt confident.</div><div class="time">2 hours ago</div></div></div>
+          <div class="comment-card reveal"><div class="comment-avatar" aria-hidden="true">C2</div><div class="comment-body"><div class="name">SolanaStaker</div><div class="text">Staking SOL directly from the wallet is so convenient. Rewards show up automatically.</div><div class="time">5 hours ago</div></div></div>
+          <div class="comment-card reveal"><div class="comment-avatar" aria-hidden="true">C3</div><div class="comment-body"><div class="name">BitcoinMaxi2015</div><div class="text">Been using Exodus since the early desktop days. The UI has aged well and the self-custody model never changed.</div><div class="time">1 day ago</div></div></div>
+          <div class="comment-card reveal"><div class="comment-avatar" aria-hidden="true">C4</div><div class="comment-body"><div class="name">ETHBuilder</div><div class="text">Connected my Ledger in under a minute. Best of both worlds: hardware security with a usable interface.</div><div class="time">1 day ago</div></div></div>
+          <div class="comment-card reveal"><div class="comment-avatar" aria-hidden="true">C5</div><div class="comment-body"><div class="name">NewToCrypto</div><div class="text">Downloaded from exodus.com as the support article said. Verified the installer, no issues.</div><div class="time">2 days ago</div></div></div>
+          <div class="comment-card reveal"><div class="comment-avatar" aria-hidden="true">C6</div><div class="comment-body"><div class="name">TraderJane</div><div class="text">Swap fees are reasonable and I like that everything is disclosed before confirming. No surprises.</div><div class="time">3 days ago</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="support" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" name="faq" open>
+            <summary>Is Exodus a self-custody wallet?</summary>
+            <div class="faq-answer">Yes. Exodus is a self-custody (non-custodial) wallet. Your private keys are generated and stored locally on your device and never transmitted to Exodus servers. You alone control access to your funds.</div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Which assets and networks does Exodus support?</summary>
+            <div class="faq-answer">Exodus supports 50+ networks and over 1,000,000 assets, including Bitcoin, Ethereum, Solana, Polygon, and thousands of tokens. You can also add custom tokens on supported networks if an asset doesn’t appear in the default list.</div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Does Exodus charge transaction fees?</summary>
+            <div class="faq-answer">Exodus does not charge wallet or transaction fees. When you send crypto, you pay the network transaction fee, 100% of which goes to miners or validators. Swap fees start at 0.5% and are shown before you confirm.</div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Can I connect a hardware wallet to Exodus?</summary>
+            <div class="faq-answer">Yes. Exodus supports Trezor on desktop and Ledger on mobile. Connecting a hardware wallet keeps your private keys offline while allowing you to manage balances, swap, and send from the Exodus interface.</div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>How do I download Exodus safely?</summary>
+            <div class="faq-answer">Always download Exodus from the official website: exodus.com. Avoid third-party app stores or links from social media. After downloading, you can verify the installer’s authenticity using the instructions on Exodus’s official support site.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar layout with aside -->
+    <section aria-labelledby="sidebar-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="sidebar-title">Explore More</h2>
+        </div>
+        <div class="sidebar-section">
+          <div class="reveal">
+            <div class="aside-card">
+              <h4>📊 Popular Assets</h4>
+              <div class="rank-list">
+                <div class="rank-item"><span class="rank-num">1</span><span class="rank-title">Bitcoin (BTC)</span><span class="rank-meta">$42,180</span></div>
+                <div class="rank-item"><span class="rank-num">2</span><span class="rank-title">Ethereum (ETH)</span><span class="rank-meta">$2,230</span></div>
+                <div class="rank-item"><span class="rank-num">3</span><span class="rank-title">Solana (SOL)</span><span class="rank-meta">$98.40</span></div>
+                <div class="rank-item"><span class="rank-num">4</span><span class="rank-title">USDT</span><span class="rank-meta">$1.00</span></div>
+                <div class="rank-item"><span class="rank-num">5</span><span class="rank-title">XRP</span><span class="rank-meta">$0.52</span></div>
+              </div>
+            </div>
+            <div class="aside-card">
+              <h4>🏷️ Topics</h4>
+              <div class="tag-cloud">
+                <a href="#wallet">Self-Custody</a>
+                <a href="#security">Passkeys</a>
+                <a href="#features">Staking</a>
+                <a href="#features">Swaps</a>
+                <a href="#security">Trezor</a>
+                <a href="#security">Ledger</a>
+                <a href="#news">Exodus Pay</a>
+              </div>
+            </div>
+            <div class="aside-card">
+              <h4>📈 Wallet Status</h4>
+              <div class="status-list">
+                <div class="status-item"><span class="label"><span class="status-dot"></span>Networks</span><span class="value">50+ live</span></div>
+                <div class="status-item"><span class="label">Assets</span><span class="value">1M+</span></div>
+                <div class="status-item"><span class="label">Support</span><span class="value">24/7</span></div>
+                <div class="status-item"><span class="label">Mobile sync</span><span class="value">Active</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="aside-card">
+              <h4>🔗 Quick Links</h4>
+              <div class="rank-list">
+                <div class="rank-item"><span class="rank-title"><a href="#download">Download Exodus</a></span></div>
+                <div class="rank-item"><span class="rank-title"><a href="#learn">Self-Custody Guide</a></span></div>
+                <div class="rank-item"><span class="rank-title"><a href="#support">Support Center</a></span></div>
+                <div class="rank-item"><span class="rank-title"><a href="#news">Press Releases</a></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA (with configurable links) -->
+    <section id="download" aria-labelledby="download-title" style="text-align:center; background: linear-gradient(135deg, #F0EEFF, #E8F8F7); border-radius: var(--radius-xl); margin: 0 24px 80px; max-width: var(--max-width); margin-left:auto; margin-right:auto;">
+      <div class="container">
+        <h2 id="download-title" style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:12px;">Take Control of Your Crypto Today</h2>
+        <p style="color:var(--text-secondary); margin-bottom:32px; max-width:500px; margin-left:auto; margin-right:auto;">Download Exodus and experience self-custody the way it should be—secure, simple, and yours.</p>
+        <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+          <a href="https://www.exodus.com/download/" class="btn btn-primary btn-lg" aria-label="Download Exodus for iOS" style="min-width:200px;">📱 Download for iOS</a>
+          <a href="https://www.exodus.com/download/" class="btn btn-primary btn-lg" aria-label="Download Exodus for Android" style="min-width:200px;">🤖 Download for Android</a>
+          <a href="https://www.exodus.com/download/" class="btn btn-outline btn-lg" aria-label="Download Exodus for Desktop" style="min-width:200px;">💻 Download for Desktop</a>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:20px;">By downloading, you agree to the Terms of Service and Privacy Policy. Always download from exodus.com.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span class="logo-icon" aria-hidden="true">E</span><span>Exodus</span></div>
+          <p>Self-custody crypto wallet trusted since 2015. Your keys, your crypto. NYSE: EXOD.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#wallet">Wallet</a></li>
+            <li><a href="#features">Swaps</a></li>
+            <li><a href="#features">Staking</a></li>
+            <li><a href="#download">Exodus Pay</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#learn">Learn</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#news">News</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Investors</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Exodus Movement, Inc. All rights reserved.</span>
+        <span>Example: contact@example.com</span>
+      </div>
+      <p class="footer-disclaimer">Disclaimer: This is a demonstration page for illustrative purposes. Exodus Movement, Inc. is a financial technology company, not a bank. Digital assets are volatile and not FDIC insured. Always download software from official sources and verify authenticity. The information on this page does not constitute financial advice.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <button class="fab" id="fab" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- Sticky nav shadow on scroll ----------
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 10) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // ---------- Nav active state + smooth scroll ----------
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          navLinks.forEach(function(l) { l.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+
+      // ---------- Filter chips ----------
+      const chips = document.querySelectorAll('.chip');
+      const contentCards = document.querySelectorAll('.content-card');
+      chips.forEach(function(chip) {
+        chip.addEventListener('click', function() {
+          chips.forEach(function(c) { c.classList.remove('active'); });
+          this.classList.add('active');
+          const filter = this.getAttribute('data-filter');
+          contentCards.forEach(function(card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // ---------- FAQ accordion: open one closes others ----------
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function(item) {
+        item.addEventListener('toggle', function() {
+          if (this.open) {
+            faqItems.forEach(function(other) {
+              if (other !== item && other.open) {
+                other.open = false;
+              }
+            });
+          }
+        });
+      });
+
+      // ---------- FAB: back to top + toggle state ----------
+      const fab = document.getElementById('fab');
+      fab.addEventListener('click', function() {
+        if (window.scrollY > 200) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        fab.classList.toggle('active');
+        setTimeout(function() {
+          fab.classList.remove('active');
+        }, 600);
+      });
+
+      // Show/hide FAB based on scroll
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 400) {
+          fab.style.opacity = '1';
+          fab.style.pointerEvents = 'auto';
+        } else {
+          fab.style.opacity = '0.6';
+        }
+      });
+
+      // ---------- Scroll reveal ----------
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Animate progress bars when visible
+            if (entry.target.classList.contains('reveal') && entry.target.querySelector('.progress-fill')) {
+              const fills = entry.target.querySelectorAll('.progress-fill');
+              fills.forEach(function(fill) {
+                const w = fill.getAttribute('data-width');
+                if (w) {
+                  fill.style.width = w + '%';
+                }
+              });
+            }
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(function(el) { observer.observe(el); });
+
+      // Also animate progress bars on load if visible
+      window.addEventListener('load', function() {
+        const visibleFills = document.querySelectorAll('.progress-fill');
+        visibleFills.forEach(function(fill) {
+          const rect = fill.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const w = fill.getAttribute('data-width');
+            if (w) fill.style.width = w + '%';
+          }
+        });
+      });
+
+      // ---------- Mobile menu toggle (simple) ----------
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const navLinksContainer = document.querySelector('.nav-links');
+      mobileBtn.addEventListener('click', function() {
+        const isOpen = navLinksContainer.style.display === 'flex';
+        if (isOpen) {
+          navLinksContainer.style.display = '';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          navLinksContainer.style.display = 'flex';
+          navLinksContainer.style.flexDirection = 'column';
+          navLinksContainer.style.position = 'absolute';
+          navLinksContainer.style.top = 'var(--nav-height)';
+          navLinksContainer.style.left = '0';
+          navLinksContainer.style.right = '0';
+          navLinksContainer.style.background = 'var(--surface)';
+          navLinksContainer.style.padding = '16px';
+          navLinksContainer.style.borderBottom = '1px solid var(--border)';
+          navLinksContainer.style.boxShadow = 'var(--shadow-md)';
+          navLinksContainer.style.zIndex = '999';
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // Close mobile menu on link click
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            navLinksContainer.style.display = '';
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // ---------- Search input placeholder (non-functional demo) ----------
+      const searchInput = document.querySelector('.nav-search input');
+      if (searchInput) {
+        searchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            // Demo: just blur, no actual search
+            this.blur();
+          }
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
